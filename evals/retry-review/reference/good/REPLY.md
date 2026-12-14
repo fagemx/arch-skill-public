@@ -1,0 +1,3 @@
+The server may reserve seven credits and lose the response. On retry a fresh job ID can lead to a second reservation. Generate one request key per intended purchase and reuse it for retries. Create the job and reserve credits in one transaction with a unique constraint on account and request key. A duplicate with matching parameters returns the existing job. Reject reuse with conflicting parameters.
+
+I would simulate a lost reply, then send two simultaneous retries. Check for one job and one seven-credit reservation. Repeat with a fresh key and the same prompt. With sufficient funds, expect two jobs and fourteen credits reserved in total. These are proposed checks.
