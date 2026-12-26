@@ -12,6 +12,12 @@ I wrote Arch to help me review decisions like this with a coding agent. In this 
 
 Compare the reply with the [sample review criteria](evals/retry-review/graders/01-retry.md). A useful answer should also explain how a customer can deliberately request a second copy.
 
+## A recommendation we withdrew
+
+An agent suggested keeping old task definitions for rollbacks. We checked the Terraform configuration. As long as the previous image was available, Terraform could register a new revision from it. Keeping old revisions would leave resources behind after teardown, so we [withdrew the recommendation](https://fagemx.github.io/cases/arch/#decision) (case notes in Traditional Chinese).
+
+We reviewed the configuration with an earlier version of Arch. We didn't run a rollback on AWS or evaluate this public preview.
+
 ## What lives here
 
 | Mode | What to ask for |
